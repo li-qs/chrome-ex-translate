@@ -1,6 +1,6 @@
 # 火山翻译
 
-[![Release](https://img.shields.io/github/v/release/li-qs/chrome-ex-translate?label=release&color=ff6b45&cacheSeconds=60)](https://github.com/li-qs/chrome-ex-translate/releases)
+[![Release](https://img.shields.io/github/v/release/li-qs/chrome-ex-translate?label=release&color=ff6b45&sort=semver)](https://github.com/li-qs/chrome-ex-translate/releases)
 [![Release workflow](https://github.com/li-qs/chrome-ex-translate/actions/workflows/release.yml/badge.svg)](https://github.com/li-qs/chrome-ex-translate/actions/workflows/release.yml)
 [![Chrome](https://img.shields.io/badge/Chrome-116%2B-4285F4?logo=googlechrome&logoColor=white)](https://www.google.com/chrome/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
