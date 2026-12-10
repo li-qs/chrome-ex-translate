@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>火山翻译</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.2" />
+        <path d="M19.2 14.8a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.14.42.5.75.93 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path d="M18 6a9 9 0 0 1 0 12" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24">
+        <path d="M4 8h13" />
+        <path d="m14 5 3 3-3 3" />
+        <path d="M20 16H7" />
+        <path d="m10 13-3 3 3 3" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="m16 16 4.5 4.5" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="10" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M3.5 12h17" />
+        <path d="M12 3.5a13.5 13.5 0 0 1 0 17" />
+        <path d="M12 3.5a13.5 13.5 0 0 0 0 17" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6" />
+        <path d="M20 4 10 14" />
+        <path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="15" r="4" />
+        <path d="m11 12 9-9" />
+        <path d="m17 6 2 2" />
+        <path d="m14 9 2 2" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m13 6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 3v4" />
+        <path d="M12 17v4" />
+        <path d="M3 12h4" />
+        <path d="M17 12h4" />
+        <path d="m5.6 5.6 2.8 2.8" />
+        <path d="m15.6 15.6 2.8 2.8" />
+        <path d="m18.4 5.6-2.8 2.8" />
+        <path d="m8.4 15.6-2.8 2.8" />
+      </symbol>
+    </svg>
+
+    <div class="app" id="app">
+      <header class="app-header">
+        <div class="brand">
+          <img class="brand-mark" src="icons/icon48.png" alt="" width="34" height="34" />
+          <div class="brand-copy">
+            <span class="brand-name">火山翻译</span>
+            <span class="brand-tagline">VOLCENGINE TRANSLATE</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="engine-pill"><span class="engine-dot"></span>机器翻译</span>
+          <button
+            class="icon-button settings-button"
+            id="settingsButton"
+            type="button"
+            title="设置"
+            aria-label="打开设置"
+          >
+            <svg class="icon"><use href="#i-settings"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="translator">
+        <section class="pane source-pane" aria-label="原文">
+          <div class="pane-top">
+            <div class="lang-trigger-wrap">
+              <button
+                class="lang-button"
+                id="sourceLangButton"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="sourceLangMenu"
+              >
+                <span class="lang-name" id="sourceLangLabel">自动检测</span>
+                <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+              </button>
+            </div>
+            <button
+              class="icon-button speak-button"
+              id="sourceSpeakButton"
+              type="button"
+              title="朗读原文"
+              aria-label="朗读原文"
+              hidden
+            >
+              <svg class="icon"><use href="#i-speaker"></use></svg>
+            </button>
+          </div>
+
+          <div class="input-wrap">
+            <textarea
+              id="sourceText"
+              class="source-text"
+              placeholder="输入或粘贴文本…"
+              aria-label="原文"
+              spellcheck="false"
+              autocomplete="off"
+            ></textarea>
+            <button
+              class="clear-button"
+              id="clearButton"
+              type="button"
+              title="清除原文"
+              aria-label="清除原文"
+              hidden
+            >
+              <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+
+          <div class="pane-meta">
+            <span class="detected-label" id="detectedLabel"></span>
+            <span class="char-count" id="charCount">0 / 5000</span>
+          </div>
+
+          <div
+            class="lang-menu"
+            id="sourceLangMenu"
+            role="dialog"
+            aria-label="选择源语言"
+            hidden
+          >
+            <div class="lang-search">
+              <svg class="icon search-icon"><use href="#i-search"></use></svg>
+              <input
+                class="lang-search-input"
+                id="sourceLangSearch"
+                type="search"
+                placeholder="搜索语言，如 英语 / English"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="搜索源语言"
+              />
+            </div>
+            <div class="lang-list" id="sourceLangList" role="listbox" aria-label="源语言列表"></div>
+          </div>
+        </section>
+
+        <div class="swap-column">
+          <button
+            class="swap-button"
+            id="swapButton"
+            type="button"
+            title="交换语言"
+            aria-label="交换源语言和目标语言"
+          >
+            <svg class="icon swap-icon"><use href="#i-swap"></use></svg>
+          </button>
+        </div>
+
+        <section class="pane target-pane" aria-label="译文">
+          <div class="loading-bar" id="loadingBar" hidden></div>
+          <div class="pane-top">
+            <div class="lang-trigger-wrap">
+              <button
+                class="lang-button"
+                id="targetLangButton"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="targetLangMenu"
+              >
+                <span class="lang-name" id="targetLangLabel">中文（简体）</span>
+                <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+              </button>
+            </div>
+            <div class="target-actions">
+              <button
+                class="ipa-chip"
+                id="ipaChip"
+                type="button"
+                title="点击朗读"
+                aria-label="朗读单词"
+                hidden
+              ></button>
+              <button
+                class="icon-button speak-button"
+                id="targetSpeakButton"
+                type="button"
+                title="朗读译文"
+                aria-label="朗读译文"
+                hidden
+              >
+                <svg class="icon"><use href="#i-speaker"></use></svg>
+              </button>
+              <button
+                class="icon-button"
+                id="copyButton"
+                type="button"
+                title="复制译文"
+                aria-label="复制译文"
+                disabled
+              >
+                <svg class="icon"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="result-wrap">
+            <div class="result-text" id="resultText" aria-live="polite"></div>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-glyph">
+                <svg class="icon"><use href="#i-spark"></use></svg>
+              </div>
+              <p class="empty-title" id="emptyTitle">译文将显示在这里</p>
+              <p class="empty-hint" id="emptyHint">输入文字后自动翻译，也可以选中网页文字后右键翻译。</p>
+            </div>
+          </div>
+
+          <div class="pane-meta">
+            <span class="status" id="statusLabel" role="status" aria-live="polite">
+              输入文本后自动翻译
+            </span>
+            <button class="status-action" id="statusAction" type="button" hidden>重试</button>
+          </div>
+
+          <div
+            class="lang-menu target-lang-menu"
+            id="targetLangMenu"
+            role="dialog"
+            aria-label="选择目标语言"
+            hidden
+          >
+            <div class="lang-search">
+              <svg class="icon search-icon"><use href="#i-search"></use></svg>
+              <input
+                class="lang-search-input"
+                id="targetLangSearch"
+                type="search"
+                placeholder="搜索语言，如 日语 / Japanese"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="搜索目标语言"
+              />
+            </div>
+            <div class="lang-list" id="targetLangList" role="listbox" aria-label="目标语言列表"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span class="footer-note">
+          <svg class="icon footer-icon"><use href="#i-lock"></use></svg>
+          密钥仅保存在本地
+        </span>
+        <span class="footer-note">由火山引擎提供翻译能力</span>
+      </footer>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="setup-overlay" id="setupOverlay" hidden>
+        <div class="setup-card" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+          <img class="setup-mark" src="icons/icon128.png" alt="" width="56" height="56" />
+          <h1 class="setup-title" id="setupTitle">开始使用火山翻译</h1>
+          <p class="setup-desc">
+            填写火山引擎机器翻译的 API 密钥，即可享受实时翻译、划词翻译和朗读。
+          </p>
+          <button class="primary-button" id="setupOpenOptions" type="button">
+            <svg class="icon"><use href="#i-key"></use></svg>
+            配置 API 密钥
+          </button>
+          <div class="setup-links">
+            <button class="link-button" id="setupDocs" type="button">
+              如何获取密钥
+              <svg class="icon link-icon"><use href="#i-external"></use></svg>
+            </button>
+            <span class="link-divider"></span>
+            <button class="link-button subtle" id="setupDismiss" type="button">稍后配置</button>
+          </div>
+          <p class="setup-privacy">
+            <svg class="icon"><use href="#i-lock"></use></svg>
+            密钥保存在浏览器本地，不会上传到除火山引擎外的任何服务器。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

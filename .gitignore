@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# 依赖
+node_modules/
+
+# 构建与发布产物
+dist/
+*.zip
+
+# 本地测试与调试
+.chrome-profile*/
+chrome-profile*/
+*.log
+coverage/
+
+# 本地环境变量与密钥
+.env
+.env.*
+
+# 编辑器
+.vscode/
+.idea/
