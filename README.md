@@ -7,7 +7,7 @@
 
 一个使用[火山引擎机器翻译](https://www.volcengine.com/product/machine-translation)的 Chrome 扩展：输入文本即时翻译，选中网页文字后从右键菜单直接翻译。
 
-界面参考 Google 翻译：左侧源语言与原文，右侧目标语言与译文，中间可一键交换语言。纯原生 JavaScript + Manifest V3，无构建步骤、无第三方运行时依赖。
+纯原生 JavaScript + Manifest V3，无构建步骤、无第三方运行时依赖。
 
 > 使用前需要自备火山引擎机器翻译的 Access Key ID 与 Secret Access Key，并确认账号已开通“机器翻译”服务。
 
@@ -43,7 +43,7 @@
 
 ### 从 Releases 安装（推荐）
 
-1. 打开 [Releases](https://github.com/li-qs/chrome-ex-translate/releases) 页面，下载最新版本的 `火山翻译-x.y.z.zip`。
+1. 打开 [Releases](https://github.com/li-qs/chrome-ex-translate/releases) 页面，下载最新版本的 `volc-translate-x.y.z.zip`。
 2. 解压到一个固定目录，例如 `~/chrome-ex-translate/`。加载后不要删除或移动这个目录，否则扩展会失效。
 3. 在 Chrome 地址栏打开 `chrome://extensions`，开启右上角的“开发者模式”。
 4. 点击“加载已解压的扩展程序”，选择解压后包含 `manifest.json` 的目录。
@@ -153,7 +153,7 @@ Access Key 与 Secret Key 不匹配，或本机时间偏差过大。先校准系
 ```bash
 npm run check   # 语法检查所有源码
 npm test        # Node 内置测试运行器，48 个单元测试
-npm run package # 生成本地安装包 dist/火山翻译-<version>.zip
+npm run package # 生成本地安装包 dist/volc-translate-<version>.zip
 ```
 
 测试覆盖：

@@ -6,7 +6,7 @@ cd "$ROOT_DIR"
 
 VERSION="$(node -p "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')).version")"
 OUT_DIR="${1:-dist}"
-ZIP_NAME="${ZIP_NAME:-火山翻译-${VERSION}.zip}"
+ZIP_NAME="${ZIP_NAME:-volc-translate-${VERSION}.zip}"
 ZIP_PATH="$OUT_DIR/$ZIP_NAME"
 
 FILES=(
