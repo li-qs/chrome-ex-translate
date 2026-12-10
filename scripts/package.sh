@@ -20,6 +20,7 @@ FILES=(
   options.js
   lib
   README.md
+  LICENSE
   assets
   icons/icon16.png
   icons/icon32.png

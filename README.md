@@ -1,8 +1,9 @@
 # 火山翻译
 
-[![Release](https://img.shields.io/github/v/release/li-qs/chrome-ex-translate?label=release&color=ff6b45)](https://github.com/li-qs/chrome-ex-translate/releases)
+[![Release](https://img.shields.io/github/v/release/li-qs/chrome-ex-translate?label=release&color=ff6b45&cacheSeconds=60)](https://github.com/li-qs/chrome-ex-translate/releases)
 [![Release workflow](https://github.com/li-qs/chrome-ex-translate/actions/workflows/release.yml/badge.svg)](https://github.com/li-qs/chrome-ex-translate/actions/workflows/release.yml)
 [![Chrome](https://img.shields.io/badge/Chrome-116%2B-4285F4?logo=googlechrome&logoColor=white)](https://www.google.com/chrome/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 一个使用[火山引擎机器翻译](https://www.volcengine.com/product/machine-translation)的 Chrome 扩展：输入文本即时翻译，选中网页文字后从右键菜单直接翻译。
 
@@ -168,6 +169,7 @@ npm run package # 生成本地安装包 dist/火山翻译-<version>.zip
 
 ```
 manifest.json          Manifest V3 配置
+LICENSE                MIT 许可证
 background.js          Service Worker：签名请求、缓存、右键菜单、消息路由
 lib/volcengine.js      火山引擎 V4 签名 + TranslateText 调用
 lib/languages.js       语言表与语言方向规则
@@ -224,4 +226,8 @@ npm test
 
 ## 许可
 
-仅供学习与个人使用。火山引擎机器翻译服务受其官方条款约束。
+本项目采用 [MIT License](LICENSE) 发布。
+
+Copyright (c) 2026 li-qs
+
+MIT 允许个人和商业使用、修改和再分发，但需保留版权声明和许可证文本。火山引擎机器翻译服务本身受其官方条款约束；本项目为个人开源项目，与火山引擎官方无关。
