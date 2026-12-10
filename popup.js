@@ -873,7 +873,7 @@ function handleTranslationSuccess(response, text) {
     title: response.requestId ? `RequestId: ${response.requestId}` : '',
   });
 
-  void loadPhonetics(text);
+  void loadPhonetics(state.translation);
   void persistSession();
 }
 
@@ -913,6 +913,8 @@ function showError(described, rawError = null) {
   elements.emptyTitle.textContent = described.title;
   elements.emptyHint.textContent = described.message;
   elements.copyButton.disabled = true;
+  state.ipaSeq += 1;
+  hideIpa();
   updateDetectedLabel();
   updateSpeakButtons();
 
@@ -997,6 +999,8 @@ function renderResult(text) {
 }
 
 function invalidateResult() {
+  state.ipaSeq += 1;
+  hideIpa();
   state.translation = '';
   state.translationForText = '';
   hideLoadingUi();
@@ -1404,16 +1408,14 @@ function cancelSpeech() {
 /* 音标                                                                */
 /* ------------------------------------------------------------------ */
 
+// 音标属于译文：仅当目标语言是英文且译文为单个英文单词时查询。
 async function loadPhonetics(text) {
   state.ipaSeq += 1;
   const seq = state.ipaSeq;
   hideIpa();
 
+  if (state.targetLang !== 'en') return;
   if (!isSingleEnglishWord(text)) return;
-  const isEnglishSource =
-    state.sourceLang === 'en' ||
-    (state.sourceLang === 'auto' && normalizeLangCode(state.detectedLang) === 'en');
-  if (!isEnglishSource) return;
 
   let response;
   try {
