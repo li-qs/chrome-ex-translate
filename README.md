@@ -198,14 +198,14 @@ scripts/package.sh     本地/CI 打包脚本
 仓库包含 [`.github/workflows/release.yml`](.github/workflows/release.yml)。推送 `v*` 标签后，GitHub Actions 会自动：
 
 1. 执行语法检查和单元测试；
-2. 校验标签版本与 `manifest.json` 的 `version` 一致；
+2. 校验标签版本与 `manifest.json`、`package.json` 的 `version` 一致；
 3. 运行 `bash scripts/package.sh` 生成扩展压缩包；
 4. 上传构建产物，并创建对应的 GitHub Release、附带压缩包。
 
 发布新版本：
 
 ```bash
-# 先修改 manifest.json 的 version，例如 1.0.1
+# 先同步修改 manifest.json 和 package.json 的 version，例如 1.0.1
 git add .
 git commit -m "release: v1.0.1"
 git tag v1.0.1
