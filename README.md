@@ -9,6 +9,11 @@
 ## 界面
 
 <p align="center">
+  <img src="assets/right-click.png" alt="右键翻译" width="400">
+</p>
+<p align="center"><sub>⬆️ 右键翻译</sub></p>
+
+<p align="center">
   <img src="assets/popup-preview.png" alt="翻译面板" width="720">
 </p>
 <p align="center"><sub>⬆️ 翻译面板</sub></p>
