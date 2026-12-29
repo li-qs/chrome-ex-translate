@@ -215,7 +215,6 @@ a {
 }
 
 .lede {
-  max-width: 620px;
   margin: 13px 0 0;
   color: var(--text-soft);
   font-size: 14.5px;
@@ -787,14 +786,46 @@ a {
   font-size: 10.5px;
 }
 
+.field > .secret-note {
+  margin-top: 7px;
+}
+
+.footer-link {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-github .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.footer-github:hover .footer-link-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .footer {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 9px;
-  margin-top: 34px;
+  margin-top: 20px;
   padding: 18px 0 2px;
-  border-top: 1px solid rgba(219, 210, 196, 0.65);
   color: var(--muted);
   font-size: 11px;
 }
@@ -868,5 +899,119 @@ a {
   *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --text: #f1ece4;
+    --text-soft: #c5bbae;
+    --muted: #93897c;
+    --line: #2e2923;
+    --line-strong: #473f36;
+    --surface: #1e1b17;
+    --surface-soft: #24201b;
+    --accent: #ff7a57;
+    --accent-strong: #ff9a7e;
+    --accent-soft: #39231b;
+    --danger: #ff8f79;
+    --danger-soft: #321d18;
+    --success: #6bcf9b;
+    --success-soft: #182a20;
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-card: 0 18px 44px -30px rgba(0, 0, 0, 0.85);
+  }
+
+  html {
+    background: #12100e;
+  }
+
+  body {
+    background:
+      radial-gradient(65% 45% at 0% 0%, rgba(255, 132, 96, 0.12) 0%, rgba(255, 132, 96, 0) 100%),
+      radial-gradient(60% 42% at 100% 8%, rgba(116, 146, 255, 0.11) 0%, rgba(116, 146, 255, 0) 100%),
+      linear-gradient(180deg, #171411 0%, #110f0d 100%);
+  }
+
+  .status-chip {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .status-chip.is-configured {
+    border-color: #2f5642;
+  }
+
+  .card {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .input-shell input::placeholder {
+    color: #7c7367;
+  }
+
+  .input-shell input:hover,
+  .select-shell select:hover {
+    border-color: #5b5145;
+  }
+
+  .input-shell input:focus,
+  .select-shell select:focus {
+    border-color: rgba(255, 122, 87, 0.75);
+    background: #26211c;
+    box-shadow: 0 0 0 3px rgba(255, 122, 87, 0.12);
+  }
+
+  .toggle-track {
+    border-color: #4a4137;
+    background: #2d2822;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  .toggle-thumb {
+    background: #f1ece4;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  .toggle-switch:hover .toggle-track {
+    border-color: #6a5e4f;
+  }
+
+  .button.secondary {
+    background: #24201b;
+  }
+
+  .button.secondary:hover:not(:disabled) {
+    border-color: #5b5145;
+    background: #2c2721;
+  }
+
+  .message {
+    border-color: #2f5642;
+  }
+
+  .message.is-error,
+  .validation.is-error {
+    border-color: #58342b;
+  }
+
+  .validation-sample {
+    background: #24201b;
+  }
+
+  .step-card {
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .step-number {
+    color: #6f6457;
+  }
+
+  .security-note code {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .footer-dot {
+    background: #5a5146;
   }
 }

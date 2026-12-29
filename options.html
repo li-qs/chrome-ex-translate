@@ -27,6 +27,9 @@
         <rect x="4.5" y="10" width="15" height="10.5" rx="2.5"></rect>
         <path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path>
       </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+      </symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24">
         <path d="M5 12h13M13 6l6 6-6 6"></path>
       </symbol>
@@ -64,7 +67,7 @@
           <p class="eyebrow">VOLCENGINE MACHINE TRANSLATION</p>
           <h1>连接你的火山引擎账号</h1>
           <p class="lede">
-            填写访问密钥后，弹窗和右键菜单就能调用火山引擎机器翻译。密钥只保存在本机的扩展存储中。
+            填写访问密钥后，弹窗和右键菜单就能调用火山引擎机器翻译。
           </p>
         </section>
 
@@ -158,12 +161,16 @@
                   aria-describedby="secretAccessKeyHint"
                 />
               </div>
-              <p class="hint" id="secretAccessKeyHint">仅保存在本地，不会上传至任何第三方。</p>
+              <div class="security-note secret-note" id="secretAccessKeyHint">
+                <p>
+                  密钥通过 <code>chrome.storage.local</code> 保存在本机，不会同步到其他设备，也不会发送给火山引擎以外的服务。请勿在共用电脑上保存密钥。
+                </p>
+              </div>
             </div>
 
             <div class="form-actions">
               <button class="button primary" id="saveButton" type="submit">
-                <span class="button-label">保存设置</span>
+                <span class="button-label">保存密钥</span>
               </button>
               <button class="button secondary" id="validateButton" type="button">
                 <span class="button-label">验证密钥</span>
@@ -249,19 +256,15 @@
             </div>
           </div>
         </section>
-
-        <section class="security-note">
-          <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
-          <p>
-            密钥通过 <code>chrome.storage.local</code> 保存在本机，不会同步到其他设备，也不会发送给火山引擎以外的服务。请勿在共用电脑上保存密钥。
-          </p>
-        </section>
       </main>
 
       <footer class="footer">
-        <span>由火山引擎提供翻译能力</span>
+        <span>由<a class="footer-link" href="https://docs.volcengine.com/docs/machine-translation?lang=zh" target="_blank" rel="noreferrer" title="火山引擎机器翻译产品文档">火山引擎</a>提供翻译能力</span>
         <span class="footer-dot" aria-hidden="true"></span>
-        <span>密钥仅保存在本地</span>
+        <a class="footer-link footer-github" href="https://github.com/li-qs/chrome-ex-translate" target="_blank" rel="noreferrer" title="打开 GitHub 仓库">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+          <span class="footer-link-label">GitHub 仓库</span>
+        </a>
       </footer>
     </div>
 

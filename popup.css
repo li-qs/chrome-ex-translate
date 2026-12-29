@@ -30,9 +30,8 @@ html {
 
 body {
   width: 760px;
-  min-height: 580px;
+  min-height: 560px;
   margin: 0;
-  padding: 10px;
   overflow: hidden;
   background: #f3efe8;
   color: var(--text);
@@ -48,7 +47,6 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(115% 90% at 0% 0%, #ffe4d4 0%, rgba(255, 228, 212, 0) 54%),
     radial-gradient(95% 85% at 100% 100%, #e2eaff 0%, rgba(226, 234, 255, 0) 58%),
     #f3efe8;
 }
@@ -108,8 +106,6 @@ button {
   height: 560px;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 18px;
   box-shadow:
     0 24px 55px -24px rgba(70, 42, 18, 0.42),
     0 3px 10px rgba(70, 42, 18, 0.06);
@@ -167,29 +163,6 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
-}
-
-.engine-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 24px;
-  padding: 0 9px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #f8f5f0;
-  color: var(--text-soft);
-  font-size: 10.5px;
-  font-weight: 550;
-  white-space: nowrap;
-}
-
-.engine-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #2f9d6b;
-  box-shadow: 0 0 0 3px rgba(47, 157, 107, 0.12);
 }
 
 .icon-button {
@@ -256,10 +229,8 @@ button {
 }
 
 .target-pane {
-  border-color: #ecdcd2;
-  background:
-    radial-gradient(120% 70% at 100% 0%, rgba(255, 231, 220, 0.38) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, #fffdfa 0%, #fdf8f3 100%);
+  border-color: var(--line);
+  background: linear-gradient(180deg, #fffdfa 0%, #fdf8f3 100%);
 }
 
 .pane-top {
@@ -491,11 +462,11 @@ button {
   width: 38px;
   height: 38px;
   margin-bottom: 10px;
-  border: 1px solid #f0dfd4;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: linear-gradient(145deg, #fff8f3, #fff2e9);
-  color: #e77855;
-  box-shadow: 0 5px 14px -8px rgba(211, 92, 54, 0.35);
+  background: #ffffff;
+  color: var(--accent);
+  box-shadow: 0 5px 14px -8px rgba(60, 40, 20, 0.16);
 }
 
 .empty-glyph .icon {
@@ -1143,5 +1114,306 @@ body.panel-window .lang-list {
 
   .lang-menu {
     width: min(286px, calc(100vw - 40px));
+  }
+}
+
+
+/* 独立标签页空间较大时放大面板；扩展弹窗宽度固定为 760px，不受影响。 */
+@media (min-width: 900px) {
+  html {
+    width: min(1000px, calc(100vw - 64px));
+  }
+
+  body {
+    width: 100%;
+  }
+
+  .app {
+    width: 100%;
+    border-radius: 20px;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 600px) {
+  body {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .app {
+    height: clamp(580px, calc(100vh - 72px), 720px);
+  }
+
+  .translator {
+    padding: 16px 18px 14px;
+  }
+
+  .pane {
+    padding: 14px 17px 10px;
+  }
+
+  .source-text,
+  .result-text {
+    font-size: 18px;
+  }
+
+  .lang-menu {
+    top: 52px;
+    width: 310px;
+  }
+
+  .lang-list {
+    max-height: 340px;
+  }
+}
+
+/* 独立窗口使用圆角；独立标签页的圆角见上方放大规则，扩展弹窗保持直角。 */
+body.panel-window .app {
+  border-radius: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --text: #f1ece4;
+    --text-soft: #c5bbae;
+    --muted: #93897c;
+    --line: #2e2923;
+    --line-strong: #473f36;
+    --surface: #1d1a16;
+    --pane: #201c18;
+    --accent: #ff7a57;
+    --accent-strong: #ff9a7e;
+    --accent-soft: #39231b;
+    --danger: #ff8f79;
+    --success: #6bcf9b;
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.28);
+  }
+
+  html,
+  body {
+    background: #12100e;
+  }
+
+  body::before {
+    background:
+      radial-gradient(95% 85% at 100% 100%, rgba(88, 116, 255, 0.11) 0%, rgba(88, 116, 255, 0) 58%),
+      #12100e;
+  }
+
+  .app {
+    box-shadow:
+      0 24px 55px -24px rgba(0, 0, 0, 0.85),
+      0 3px 10px rgba(0, 0, 0, 0.28);
+  }
+
+  .app-header {
+    border-bottom-color: var(--line);
+    background: linear-gradient(180deg, #211d19, #1d1a16);
+  }
+
+  .icon-button:hover {
+    background: #2b251f;
+  }
+
+  .icon-button:disabled {
+    color: #5b5146;
+  }
+
+  .settings-button {
+    color: #b9afa1;
+  }
+
+  .pane {
+    border-color: var(--line);
+    background: linear-gradient(180deg, #221e1a 0%, #1e1a16 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .target-pane {
+    border-color: var(--line);
+    background: linear-gradient(180deg, #231e19 0%, #1f1b17 100%);
+  }
+
+  .lang-button:hover,
+  .lang-button[aria-expanded="true"] {
+    background: #2d2721;
+  }
+
+  .speak-button {
+    color: #a99e90;
+  }
+
+  .ipa-chip {
+    border-color: #50342a;
+    background: #34221b;
+    color: #ffa183;
+  }
+
+  .ipa-chip:hover {
+    background: #3d271e;
+  }
+
+  .ipa-chip.is-speaking {
+    border-color: #65402f;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .source-text,
+  .result-text {
+    scrollbar-color: #4a4137 transparent;
+  }
+
+  .source-text::placeholder,
+  .lang-search-input::placeholder {
+    color: #7c7367;
+  }
+
+  .result-text {
+    color: var(--text);
+  }
+
+  .clear-button {
+    border-color: var(--line);
+    background: rgba(29, 26, 22, 0.92);
+    color: #a99e90;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .clear-button:hover {
+    background: #2c2620;
+  }
+
+  .empty-glyph {
+    border-color: var(--line);
+    background: #26211c;
+    color: var(--accent);
+    box-shadow: 0 5px 14px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  .empty-title {
+    color: #b8ae9f;
+  }
+
+  .empty-hint {
+    color: #8c8275;
+  }
+
+  .loading-bar {
+    background: linear-gradient(90deg, #6b3b2b, #ff7a57, #6b3b2b);
+  }
+
+  .detected-label {
+    color: #e58a68;
+  }
+
+  .char-count {
+    color: #8f8578;
+  }
+
+  .char-count.is-near {
+    color: #d59a5f;
+  }
+
+  .status {
+    color: #8c8275;
+  }
+
+  .status.is-loading::before {
+    border-color: #5a3a2e;
+    border-top-color: var(--accent);
+  }
+
+  .status.is-success {
+    color: #a79c8e;
+  }
+
+  .swap-button {
+    border-color: var(--line-strong);
+    background: #24201b;
+    color: #b4a898;
+    box-shadow: 0 3px 10px -2px rgba(0, 0, 0, 0.35);
+  }
+
+  .swap-button:hover {
+    border-color: #7a4334;
+    box-shadow: 0 5px 14px -3px rgba(0, 0, 0, 0.4);
+  }
+
+  .lang-menu {
+    border-color: var(--line);
+    background: #211d19;
+    box-shadow:
+      0 22px 45px -14px rgba(0, 0, 0, 0.7),
+      0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .lang-search {
+    border-bottom-color: var(--line);
+    background: #25201b;
+  }
+
+  .lang-list {
+    scrollbar-color: #4a4137 transparent;
+  }
+
+  .lang-list::-webkit-scrollbar-thumb {
+    border-color: #211d19;
+    background: #4a4137;
+  }
+
+  .lang-group-label {
+    color: #8f8578;
+  }
+
+  .lang-option:hover,
+  .lang-option.is-active {
+    background: #2d2721;
+  }
+
+  .lang-option .option-en {
+    color: #93897c;
+  }
+
+  .lang-option.is-auto .option-name {
+    color: #f09c7e;
+  }
+
+  .lang-option.is-auto .auto-icon {
+    color: #d98b6d;
+  }
+
+  .app-footer {
+    border-top-color: var(--line);
+    background: #1b1814;
+    color: #8c8275;
+  }
+
+  .setup-overlay {
+    background: rgba(15, 13, 11, 0.72);
+  }
+
+  .setup-card {
+    border-color: rgba(255, 255, 255, 0.08);
+    background: #211d19;
+    box-shadow:
+      0 35px 70px -25px rgba(0, 0, 0, 0.85),
+      0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .link-button.subtle {
+    color: #a79c8e;
+  }
+
+  .setup-privacy {
+    color: #8f8578;
+  }
+
+  .toast {
+    background: #f1ece4;
+    color: #1b1814;
+    box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.55);
   }
 }
